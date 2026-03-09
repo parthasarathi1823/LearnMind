@@ -1,7 +1,8 @@
+.idea/
 venv_dev/
 __pycache__/
-*.pyc/
-*.pyo/
+*.pyc
+*.pyo
 learnmind.db
 .env
 *.db
