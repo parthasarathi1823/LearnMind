@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMind - Discover How You Learn</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+   background: #F0F4FF;
+   font-family: 'Segoe UI', sans-serif;
+   color: #1E293B;
+}
+
+@keyframes slideUp {
+   from { opacity:0; transform:translateY(25px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes shimmer {
+   0%   { background-position:-200% center; }
+   100% { background-position:200% center; }
+}
+
+@keyframes ripple {
+   to { transform:scale(4); opacity:0; }
+}
+
+@keyframes stagger {
+   from { opacity:0; transform:translateX(-15px); }
+   to   { opacity:1; transform:translateX(0); }
+}
+
+@keyframes progressGlow {
+   0%,100% { box-shadow: 0 0 5px rgba(79,70,229,0.3); }
+   50%     { box-shadow: 0 0 15px rgba(79,70,229,0.7); }
+}
+
+/* NAVBAR */
+.navbar {
+   background: #FFFFFF;
+   border-bottom: 1px solid #E2E8F0;
+   padding: 14px 30px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.08);
+}
+
+.navbar-brand {
+   font-size: 1.5rem;
+   font-weight: 900;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED);
+   background-size: 200%;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   animation: shimmer 3s infinite linear;
+}
+
+.nav-user {
+   color: #64748B;
+   font-size: 0.9rem;
+   font-weight: 600;
+}
+
+/* PROGRESS */
+.progress-wrap {
+   background: #FFFFFF;
+   padding: 12px 30px;
+   border-bottom: 1px solid #E2E8F0;
+}
+
+.progress-label {
+   display: flex;
+   justify-content: space-between;
+   font-size: 0.8rem;
+   color: #64748B;
+   font-weight: 600;
+   margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+   height: 6px;
+   background: #E2E8F0;
+   border-radius: 6px;
+   overflow: hidden;
+}
+
+.progress-bar-fill {
+   height: 100%;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4);
+   border-radius: 6px;
+   transition: width 0.5s ease;
+   animation: progressGlow 2s infinite;
+   width: 0%;
+}
+
+/* HEADER */
+.page-header {
+   text-align: center;
+   padding: 35px 20px 20px;
+   animation: slideUp 0.5s ease forwards;
+}
+
+.page-header h2 {
+   font-size: 1.9rem;
+   font-weight: 800;
+   color: #1E293B;
+}
+
+.page-header p {
+   color: #64748B;
+   margin-top: 8px;
+   font-size: 0.95rem;
+}
+
+/* QUIZ CARDS */
+.quiz-card {
+   background: #FFFFFF;
+   border-radius: 18px;
+   border: 2px solid #E2E8F0;
+   padding: 26px;
+   margin-bottom: 18px;
+   transition: all 0.3s ease;
+   animation: slideUp 0.5s ease forwards;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.05);
+}
+
+.quiz-card:hover {
+   border-color: #C7D2FE;
+   box-shadow: 0 8px 25px rgba(79,70,229,0.12);
+   transform: translateY(-2px);
+}
+
+.quiz-card.answered {
+   border-color: #4F46E5;
+   background: #FAFAFE;
+}
+
+.question-row {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   margin-bottom: 18px;
+}
+
+.question-number {
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   color: white;
+   border-radius: 50%;
+   width: 36px;
+   height: 36px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-weight: 800;
+   font-size: 0.9rem;
+   flex-shrink: 0;
+}
+
+.question-text {
+   font-size: 1rem;
+   font-weight: 700;
+   color: #1E293B;
+}
+
+.options-grid {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 10px;
+}
+
+.option-item { position: relative; }
+
+.option-item input[type="radio"] {
+   position: absolute;
+   opacity: 0;
+   width: 0; height: 0;
+}
+
+.option-label {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   padding: 11px 14px;
+   border-radius: 10px;
+   border: 2px solid #E2E8F0;
+   color: #64748B;
+   cursor: pointer;
+   font-size: 0.875rem;
+   font-weight: 500;
+   transition: all 0.25s ease;
+   background: #F8FAFF;
+   animation: stagger 0.3s ease forwards;
+}
+
+.option-dot {
+   width: 16px;
+   height: 16px;
+   border-radius: 50%;
+   border: 2px solid #CBD5E1;
+   flex-shrink: 0;
+   transition: all 0.25s ease;
+}
+
+.option-item input[type="radio"]:checked + .option-label {
+   border-color: #4F46E5;
+   background: #EEF2FF;
+   color: #4F46E5;
+   font-weight: 600;
+}
+
+.option-item input[type="radio"]:checked + .option-label .option-dot {
+   background: #4F46E5;
+   border-color: #4F46E5;
+   box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+}
+
+.option-label:hover {
+   border-color: #A5B4FC;
+   color: #4F46E5;
+   background: #F5F3FF;
+}
+
+/* SUBMIT */
+.submit-wrap {
+   text-align: center;
+   padding: 10px 0 50px;
+}
+
+.btn-submit {
+   padding: 16px 60px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border: none;
+   border-radius: 14px;
+   color: white;
+   font-size: 1.05rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   position: relative;
+   overflow: hidden;
+   letter-spacing: 0.5px;
+   box-shadow: 0 8px 25px rgba(79,70,229,0.3);
+}
+
+.btn-submit:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 15px 35px rgba(79,70,229,0.4);
+}
+
+.btn-submit:active { transform:translateY(0); }
+
+.btn-submit .ripple-effect {
+   position: absolute;
+   border-radius: 50%;
+   background: rgba(255,255,255,0.4);
+   width: 10px; height: 10px;
+   animation: ripple 0.6s linear;
+   pointer-events: none;
+}
+
+.answered-count {
+   color: #64748B;
+   font-size: 0.85rem;
+   margin-top: 12px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+   <span class="navbar-brand">LearnMind</span>
+   <span class="nav-user">Hello, {{ name }}!</span>
+</nav>
+
+<!-- Progress -->
+<div class="progress-wrap">
+   <div class="progress-label">
+      <span>Quiz Progress</span>
+      <span id="progressLabel">0 / 5 answered</span>
+   </div>
+   <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+   </div>
+</div>
+
+<!-- Header -->
+<div class="page-header">
+   <h2>Discover How You Learn</h2>
+   <p>Answer honestly — there are no right or wrong answers.</p>
+</div>
+
+<div class="container pb-4" style="max-width:680px;">
+<form action="/result" method="POST" id="quizForm">
+
+   <!-- Q1 -->
+   <div class="quiz-card" id="card1">
+      <div class="question-row">
+         <div class="question-number">1</div>
+         <div class="question-text">
+            When you learn something new, you prefer to:
+         </div>
+      </div>
+      <div class="options-grid">
+         <div class="option-item">
+            <input type="radio" id="q1v" name="q1" value="V" required>
+            <label class="option-label" for="q1v">
+               <span class="option-dot"></span>
+               See a diagram
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q1a" name="q1" value="A">
+            <label class="option-label" for="q1a">
+               <span class="option-dot"></span>
+               Listen to story
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q1k" name="q1" value="K">
+            <label class="option-label" for="q1k">
+               <span class="option-dot"></span>
+               Try hands-on
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q1r" name="q1" value="R">
+            <label class="option-label" for="q1r">
+               <span class="option-dot"></span>
+               Read in detail
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q1s" name="q1" value="S">
+            <label class="option-label" for="q1s">
+               <span class="option-dot"></span>
+               Discuss it
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q1l" name="q1" value="L">
+            <label class="option-label" for="q1l">
+               <span class="option-dot"></span>
+               Understand why
+            </label>
+         </div>
+      </div>
+   </div>
+
+   <!-- Q2 -->
+   <div class="quiz-card" id="card2">
+      <div class="question-row">
+         <div class="question-number">2</div>
+         <div class="question-text">
+            When you forget something, you remember by:
+         </div>
+      </div>
+      <div class="options-grid">
+         <div class="option-item">
+            <input type="radio" id="q2v" name="q2" value="V" required>
+            <label class="option-label" for="q2v">
+               <span class="option-dot"></span>
+               Picture it visually
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q2a" name="q2" value="A">
+            <label class="option-label" for="q2a">
+               <span class="option-dot"></span>
+               Repeat out loud
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q2k" name="q2" value="K">
+            <label class="option-label" for="q2k">
+               <span class="option-dot"></span>
+               Do it again
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q2r" name="q2" value="R">
+            <label class="option-label" for="q2r">
+               <span class="option-dot"></span>
+               Rewrite notes
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q2s" name="q2" value="S">
+            <label class="option-label" for="q2s">
+               <span class="option-dot"></span>
+               Ask someone
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q2l" name="q2" value="L">
+            <label class="option-label" for="q2l">
+               <span class="option-dot"></span>
+               Trace the logic
+            </label>
+         </div>
+      </div>
+   </div>
+
+   <!-- Q3 -->
+   <div class="quiz-card" id="card3">
+      <div class="question-row">
+         <div class="question-number">3</div>
+         <div class="question-text">
+            Your study notes usually look like:
+         </div>
+      </div>
+      <div class="options-grid">
+         <div class="option-item">
+            <input type="radio" id="q3v" name="q3" value="V" required>
+            <label class="option-label" for="q3v">
+               <span class="option-dot"></span>
+               Mind maps
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q3a" name="q3" value="A">
+            <label class="option-label" for="q3a">
+               <span class="option-dot"></span>
+               Few notes
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q3k" name="q3" value="K">
+            <label class="option-label" for="q3k">
+               <span class="option-dot"></span>
+               Practice problems
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q3r" name="q3" value="R">
+            <label class="option-label" for="q3r">
+               <span class="option-dot"></span>
+               Written detail
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q3s" name="q3" value="S">
+            <label class="option-label" for="q3s">
+               <span class="option-dot"></span>
+               Group notes
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q3l" name="q3" value="L">
+            <label class="option-label" for="q3l">
+               <span class="option-dot"></span>
+               Logic steps
+            </label>
+         </div>
+      </div>
+   </div>
+
+   <!-- Q4 -->
+   <div class="quiz-card" id="card4">
+      <div class="question-row">
+         <div class="question-number">4</div>
+         <div class="question-text">
+            When stuck on a problem, you:
+         </div>
+      </div>
+      <div class="options-grid">
+         <div class="option-item">
+            <input type="radio" id="q4v" name="q4" value="V" required>
+            <label class="option-label" for="q4v">
+               <span class="option-dot"></span>
+               Draw it out
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q4a" name="q4" value="A">
+            <label class="option-label" for="q4a">
+               <span class="option-dot"></span>
+               Talk it out
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q4k" name="q4" value="K">
+            <label class="option-label" for="q4k">
+               <span class="option-dot"></span>
+               Try approaches
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q4r" name="q4" value="R">
+            <label class="option-label" for="q4r">
+               <span class="option-dot"></span>
+               Read material
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q4s" name="q4" value="S">
+            <label class="option-label" for="q4s">
+               <span class="option-dot"></span>
+               Ask a friend
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q4l" name="q4" value="L">
+            <label class="option-label" for="q4l">
+               <span class="option-dot"></span>
+               Break into steps
+            </label>
+         </div>
+      </div>
+   </div>
+
+   <!-- Q5 -->
+   <div class="quiz-card" id="card5">
+      <div class="question-row">
+         <div class="question-number">5</div>
+         <div class="question-text">
+            You explain something best by:
+         </div>
+      </div>
+      <div class="options-grid">
+         <div class="option-item">
+            <input type="radio" id="q5v" name="q5" value="V" required>
+            <label class="option-label" for="q5v">
+               <span class="option-dot"></span>
+               Drawing diagram
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q5a" name="q5" value="A">
+            <label class="option-label" for="q5a">
+               <span class="option-dot"></span>
+               Telling a story
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q5k" name="q5" value="K">
+            <label class="option-label" for="q5k">
+               <span class="option-dot"></span>
+               Showing example
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q5r" name="q5" value="R">
+            <label class="option-label" for="q5r">
+               <span class="option-dot"></span>
+               Writing clearly
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q5s" name="q5" value="S">
+            <label class="option-label" for="q5s">
+               <span class="option-dot"></span>
+               Teaching others
+            </label>
+         </div>
+         <div class="option-item">
+            <input type="radio" id="q5l" name="q5" value="L">
+            <label class="option-label" for="q5l">
+               <span class="option-dot"></span>
+               Explain reasoning
+            </label>
+         </div>
+      </div>
+   </div>
+
+   <!-- Submit -->
+   <div class="submit-wrap">
+      <button type="submit" class="btn-submit" id="submitBtn">
+         Find My Learning Style
+      </button>
+      <div class="answered-count" id="answeredCount">
+         Answer all 5 questions to continue
+      </div>
+   </div>
+
+</form>
+</div>
+
+<script>
+const questions = ["q1","q2","q3","q4","q5"];
+
+questions.forEach((q, index) => {
+   document.querySelectorAll(`input[name="${q}"]`).forEach(input => {
+      input.addEventListener("change", function() {
+         updateProgress();
+         // Mark card as answered
+         document.getElementById(`card${index+1}`)
+                 .classList.add("answered");
+      });
+   });
+});
+
+function updateProgress() {
+   let answered = 0;
+   questions.forEach(q => {
+      if (document.querySelector(`input[name="${q}"]:checked`)) {
+         answered++;
+      }
+   });
+   const percent = (answered / questions.length) * 100;
+   document.getElementById("progressFill").style.width = percent + "%";
+   document.getElementById("progressLabel").textContent =
+      answered + " / 5 answered";
+   document.getElementById("answeredCount").textContent =
+      answered === 5
+         ? "All questions answered! Ready to submit."
+         : `${5 - answered} question(s) remaining`;
+}
+
+// Ripple on submit
+document.getElementById("submitBtn").addEventListener("click", function(e) {
+   const ripple = document.createElement("span");
+   ripple.className = "ripple-effect";
+   const rect = this.getBoundingClientRect();
+   ripple.style.left = (e.clientX - rect.left - 5) + "px";
+   ripple.style.top  = (e.clientY - rect.top  - 5) + "px";
+   this.appendChild(ripple);
+   setTimeout(() => ripple.remove(), 600);
+});
+</script>
+
+</body>
+</html>

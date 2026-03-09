@@ -1,0 +1,7 @@
+venv_dev/
+__pycache__/
+*.pyc/
+*.pyo/
+learnmind.db
+.env
+*.db

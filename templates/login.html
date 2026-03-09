@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMind - Sign In</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+   background: #F0F4FF;
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes slideUp {
+   from { opacity:0; transform:translateY(40px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes float {
+   0%,100% { transform:translateY(0px) rotate(0deg); }
+   33%     { transform:translateY(-20px) rotate(3deg); }
+   66%     { transform:translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes shimmer {
+   0%   { background-position: -200% center; }
+   100% { background-position: 200% center; }
+}
+
+@keyframes ripple {
+   to { transform:scale(4); opacity:0; }
+}
+
+@keyframes shake {
+   0%,100% { transform:translateX(0); }
+   20%     { transform:translateX(-8px); }
+   40%     { transform:translateX(8px); }
+   60%     { transform:translateX(-8px); }
+   80%     { transform:translateX(8px); }
+}
+
+.orb {
+   position: fixed;
+   border-radius: 50%;
+   filter: blur(60px);
+   opacity: 0.2;
+   animation: float 8s infinite ease-in-out;
+   z-index: 0;
+   pointer-events: none;
+}
+
+.orb1 {
+   width:400px; height:400px;
+   background: #4F46E5;
+   top:-150px; left:-150px;
+}
+
+.orb2 {
+   width:300px; height:300px;
+   background: #06B6D4;
+   bottom:-100px; right:-100px;
+   animation-delay: 4s;
+}
+
+.orb3 {
+   width:200px; height:200px;
+   background: #7C3AED;
+   top:40%; left:70%;
+   animation-delay: 2s;
+}
+
+.main-wrap {
+   position: relative;
+   z-index: 1;
+   width: 100%;
+   max-width: 460px;
+   padding: 20px;
+   animation: slideUp 0.7s ease forwards;
+}
+
+.brand-name {
+   font-size: 2.8rem;
+   font-weight: 900;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED);
+   background-size: 200%;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   text-align: center;
+   animation: shimmer 3s infinite linear;
+}
+
+.brand-tagline {
+   text-align: center;
+   color: #64748B;
+   font-size: 0.95rem;
+   margin-bottom: 25px;
+}
+
+.card {
+   background: #FFFFFF;
+   border-radius: 24px;
+   padding: 40px;
+   border: 1px solid #E2E8F0;
+   box-shadow: 0 20px 60px rgba(79,70,229,0.1);
+}
+
+.card-title {
+   color: #1E293B;
+   font-weight: 800;
+   font-size: 1.4rem;
+   text-align: center;
+   margin-bottom: 8px;
+}
+
+.card-subtitle {
+   color: #64748B;
+   font-size: 0.85rem;
+   text-align: center;
+   margin-bottom: 28px;
+}
+
+.form-label {
+   color: #374151;
+   font-size: 0.85rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 0.8px;
+   margin-bottom: 8px;
+}
+
+.form-control {
+   background: #F8FAFF;
+   border: 2px solid #E2E8F0;
+   border-radius: 12px;
+   color: #1E293B;
+   padding: 13px 16px;
+   font-size: 0.95rem;
+   transition: all 0.3s ease;
+}
+
+.form-control:focus {
+   background: #FFFFFF;
+   border-color: #4F46E5;
+   box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+   color: #1E293B;
+}
+
+.form-control::placeholder { color: #94A3B8; }
+
+.form-control.shake {
+   animation: shake 0.4s ease;
+   border-color: #EF4444;
+}
+
+.btn-login {
+   width: 100%;
+   padding: 15px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border: none;
+   border-radius: 12px;
+   color: white;
+   font-size: 1rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   margin-top: 8px;
+   position: relative;
+   overflow: hidden;
+   letter-spacing: 0.5px;
+}
+
+.btn-login:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 12px 30px rgba(79,70,229,0.35);
+}
+
+.btn-login:active { transform:translateY(0); }
+
+.btn-login .ripple-effect {
+   position: absolute;
+   border-radius: 50%;
+   background: rgba(255,255,255,0.4);
+   width: 10px; height: 10px;
+   animation: ripple 0.6s linear;
+   pointer-events: none;
+}
+
+.divider {
+   border-color: #E2E8F0;
+   margin: 20px 0;
+}
+
+.register-link {
+   text-align: center;
+   color: #64748B;
+   font-size: 0.875rem;
+   margin-top: 18px;
+}
+
+.register-link a {
+   color: #4F46E5;
+   font-weight: 700;
+   text-decoration: none;
+   transition: color 0.2s;
+}
+
+.register-link a:hover { color: #7C3AED; }
+
+.error-box {
+   background: #FEF2F2;
+   border: 1px solid #FECACA;
+   border-radius: 10px;
+   padding: 12px 16px;
+   color: #DC2626;
+   font-size: 0.875rem;
+   margin-bottom: 20px;
+   font-weight: 500;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.error-icon {
+   font-size: 1rem;
+   flex-shrink: 0;
+}
+
+.welcome-back {
+   background: #F0FDF4;
+   border: 1px solid #BBF7D0;
+   border-radius: 10px;
+   padding: 12px 16px;
+   color: #16A34A;
+   font-size: 0.875rem;
+   margin-bottom: 20px;
+   font-weight: 500;
+   text-align: center;
+}
+
+.input-icon-wrap {
+   position: relative;
+}
+
+.input-icon {
+   position: absolute;
+   right: 14px;
+   top: 50%;
+   transform: translateY(-50%);
+   color: #94A3B8;
+   cursor: pointer;
+   font-size: 1rem;
+   user-select: none;
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="main-wrap">
+
+   <div class="brand-name">LearnMind</div>
+   <div class="brand-tagline">AI that knows your mind</div>
+
+   <div class="card">
+      <div class="card-title">Welcome Back!</div>
+      <div class="card-subtitle">Sign in to continue your learning journey</div>
+
+      {% if error %}
+      <div class="error-box">
+         <span class="error-icon">&#9888;</span>
+         {{ error }}
+      </div>
+      {% endif %}
+
+      <form action="/login" method="POST" id="loginForm">
+
+         <!-- Username -->
+         <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text"
+                   class="form-control"
+                   name="username"
+                   id="usernameInput"
+                   placeholder="Enter your username"
+                   autocomplete="username"
+                   required>
+         </div>
+
+         <!-- Password -->
+         <div class="mb-4">
+            <label class="form-label">Password</label>
+            <div class="input-icon-wrap">
+               <input type="password"
+                      class="form-control"
+                      name="password"
+                      id="passwordInput"
+                      placeholder="Enter your password"
+                      autocomplete="current-password"
+                      required>
+               <span class="input-icon"
+                     id="togglePassword"
+                     onclick="togglePass()">
+                  &#128065;
+               </span>
+            </div>
+         </div>
+
+         <button type="submit"
+                 class="btn-login"
+                 id="loginBtn">
+            Sign In
+         </button>
+
+      </form>
+   </div>
+
+   <div class="register-link">
+      New to LearnMind?
+      <a href="/register">Create account</a>
+   </div>
+
+</div>
+
+<script>
+// Toggle password visibility
+function togglePass() {
+   const input = document.getElementById("passwordInput");
+   const icon  = document.getElementById("togglePassword");
+   if (input.type === "password") {
+      input.type = "text";
+      icon.innerHTML = "&#128064;";
+   } else {
+      input.type = "password";
+      icon.innerHTML = "&#128065;";
+   }
+}
+
+// Shake on error
+{% if error %}
+document.getElementById("usernameInput").classList.add("shake");
+document.getElementById("passwordInput").classList.add("shake");
+setTimeout(() => {
+   document.getElementById("usernameInput").classList.remove("shake");
+   document.getElementById("passwordInput").classList.remove("shake");
+}, 500);
+{% endif %}
+
+// Ripple effect
+document.getElementById("loginBtn").addEventListener("click", function(e) {
+   const ripple = document.createElement("span");
+   ripple.className = "ripple-effect";
+   const rect = this.getBoundingClientRect();
+   ripple.style.left = (e.clientX - rect.left - 5) + "px";
+   ripple.style.top  = (e.clientY - rect.top  - 5) + "px";
+   this.appendChild(ripple);
+   setTimeout(() => ripple.remove(), 600);
+});
+</script>
+
+</body>
+</html>

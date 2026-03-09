@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMind - My Learning Home</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+   background: #F0F4FF;
+   font-family: 'Segoe UI', sans-serif;
+   color: #1E293B;
+}
+
+@keyframes slideUp {
+   from { opacity:0; transform:translateY(20px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes shimmer {
+   0%   { background-position:-200% center; }
+   100% { background-position:200% center; }
+}
+
+@keyframes countUp {
+   from { opacity:0; transform:translateY(8px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fillBar {
+   from { width:0%; }
+}
+
+@keyframes pulse {
+   0%,100% { box-shadow:0 0 0 0 rgba(79,70,229,0.3); }
+   50%     { box-shadow:0 0 0 8px rgba(79,70,229,0); }
+}
+
+@keyframes float {
+   0%,100% { transform:translateY(0px); }
+   50%     { transform:translateY(-6px); }
+}
+
+/* NAVBAR */
+.navbar {
+   background: #FFFFFF;
+   border-bottom: 1px solid #E2E8F0;
+   padding: 14px 30px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   position: sticky;
+   top: 0;
+   z-index: 100;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.08);
+}
+
+.navbar-brand {
+   font-size: 1.5rem;
+   font-weight: 900;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED);
+   background-size: 200%;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   animation: shimmer 3s infinite linear;
+}
+
+.nav-links {
+   display: flex;
+   gap: 8px;
+   align-items: center;
+}
+
+.nav-link-btn {
+   padding: 8px 16px;
+   border-radius: 10px;
+   font-size: 0.875rem;
+   font-weight: 600;
+   text-decoration: none;
+   transition: all 0.25s ease;
+   border: none;
+   cursor: pointer;
+}
+
+.nav-link-active {
+   background: #EEF2FF;
+   color: #4F46E5;
+}
+
+.nav-link-normal {
+   background: transparent;
+   color: #64748B;
+}
+
+.nav-link-normal:hover {
+   background: #F1F5F9;
+   color: #1E293B;
+}
+
+.nav-logout {
+   background: transparent;
+   color: #94A3B8;
+   border: 1px solid #E2E8F0;
+   padding: 7px 14px;
+   border-radius: 8px;
+   font-size: 0.8rem;
+   font-weight: 600;
+   text-decoration: none;
+   transition: all 0.25s ease;
+}
+
+.nav-logout:hover {
+   border-color: #EF4444;
+   color: #EF4444;
+}
+
+/* MAIN LAYOUT */
+.main-wrap {
+   max-width: 1100px;
+   margin: 0 auto;
+   padding: 30px 20px 60px;
+}
+
+/* HERO CARD */
+.hero-card {
+   background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 60%, #06B6D4 100%);
+   border-radius: 24px;
+   padding: 35px 40px;
+   margin-bottom: 25px;
+   position: relative;
+   overflow: hidden;
+   animation: slideUp 0.5s ease forwards;
+   box-shadow: 0 15px 40px rgba(79,70,229,0.3);
+}
+
+.hero-card::before {
+   content: '';
+   position: absolute;
+   top: -80px; right: -80px;
+   width: 250px; height: 250px;
+   background: rgba(255,255,255,0.06);
+   border-radius: 50%;
+}
+
+.hero-card::after {
+   content: '';
+   position: absolute;
+   bottom: -60px; left: 30%;
+   width: 180px; height: 180px;
+   background: rgba(255,255,255,0.04);
+   border-radius: 50%;
+}
+
+.hero-greeting {
+   font-size: 0.9rem;
+   color: rgba(255,255,255,0.7);
+   margin-bottom: 6px;
+}
+
+.hero-name {
+   font-size: 2rem;
+   font-weight: 900;
+   color: white;
+   margin-bottom: 8px;
+}
+
+.hero-desc {
+   color: rgba(255,255,255,0.75);
+   font-size: 0.95rem;
+   max-width: 500px;
+}
+
+.hero-tags {
+   display: flex;
+   gap: 10px;
+   margin-top: 18px;
+   flex-wrap: wrap;
+}
+
+.hero-tag {
+   background: rgba(255,255,255,0.15);
+   backdrop-filter: blur(10px);
+   border: 1px solid rgba(255,255,255,0.2);
+   border-radius: 20px;
+   padding: 5px 14px;
+   font-size: 0.8rem;
+   font-weight: 600;
+   color: white;
+}
+
+.hero-btn {
+   position: absolute;
+   right: 40px;
+   top: 50%;
+   transform: translateY(-50%);
+   background: white;
+   color: #4F46E5;
+   border: none;
+   border-radius: 14px;
+   padding: 14px 28px;
+   font-weight: 800;
+   font-size: 0.95rem;
+   text-decoration: none;
+   transition: all 0.3s ease;
+   animation: float 3s infinite ease-in-out;
+   box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+   z-index: 1;
+}
+
+.hero-btn:hover {
+   transform: translateY(calc(-50% - 3px));
+   box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+   color: #4F46E5;
+}
+
+/* STATS ROW */
+.stats-row {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 15px;
+   margin-bottom: 25px;
+}
+
+.stat-card {
+   background: #FFFFFF;
+   border-radius: 16px;
+   border: 1px solid #E2E8F0;
+   padding: 20px;
+   text-align: center;
+   transition: all 0.3s ease;
+   animation: slideUp 0.6s ease forwards;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.05);
+}
+
+.stat-card:hover {
+   transform: translateY(-3px);
+   box-shadow: 0 10px 25px rgba(79,70,229,0.12);
+   border-color: #C7D2FE;
+}
+
+.stat-icon {
+   font-size: 1.8rem;
+   margin-bottom: 8px;
+   display: block;
+}
+
+.stat-number {
+   font-size: 1.8rem;
+   font-weight: 900;
+   color: #4F46E5;
+   display: block;
+   animation: countUp 0.6s ease forwards;
+}
+
+.stat-label {
+   font-size: 0.8rem;
+   color: #64748B;
+   font-weight: 600;
+   margin-top: 3px;
+}
+
+/* GRID LAYOUT */
+.content-grid {
+   display: grid;
+   grid-template-columns: 1fr 340px;
+   gap: 20px;
+}
+
+/* SECTION CARDS */
+.section-card {
+   background: #FFFFFF;
+   border-radius: 18px;
+   border: 1px solid #E2E8F0;
+   padding: 24px;
+   animation: slideUp 0.7s ease forwards;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.05);
+}
+
+.section-title {
+   font-size: 0.85rem;
+   font-weight: 800;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   color: #94A3B8;
+   margin-bottom: 18px;
+}
+
+/* LEARNING PROFILE */
+.profile-bars .score-row {
+   margin-bottom: 14px;
+}
+
+.score-meta {
+   display: flex;
+   justify-content: space-between;
+   margin-bottom: 6px;
+}
+
+.score-name {
+   font-size: 0.875rem;
+   font-weight: 700;
+   color: #374151;
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.dominant-dot {
+   width: 8px; height: 8px;
+   background: #4F46E5;
+   border-radius: 50%;
+   animation: pulse 2s infinite;
+   flex-shrink: 0;
+}
+
+.score-val {
+   font-size: 0.875rem;
+   font-weight: 800;
+   color: #4F46E5;
+}
+
+.bar-bg {
+   height: 8px;
+   background: #F1F5F9;
+   border-radius: 8px;
+   overflow: hidden;
+}
+
+.bar-fill-dominant {
+   height: 100%;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 8px;
+   animation: fillBar 1.2s ease forwards;
+}
+
+.bar-fill-normal {
+   height: 100%;
+   background: linear-gradient(135deg, #A5B4FC, #C4B5FD);
+   border-radius: 8px;
+   animation: fillBar 1.2s ease forwards;
+}
+
+/* TOPICS LIST */
+.topic-item {
+   display: flex;
+   align-items: flex-start;
+   gap: 12px;
+   padding: 12px 0;
+   border-bottom: 1px solid #F1F5F9;
+   transition: all 0.2s ease;
+}
+
+.topic-item:last-child { border-bottom: none; }
+
+.topic-item:hover { padding-left: 5px; }
+
+.topic-dot {
+   width: 10px; height: 10px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 50%;
+   margin-top: 5px;
+   flex-shrink: 0;
+}
+
+.topic-name {
+   font-size: 0.9rem;
+   font-weight: 600;
+   color: #1E293B;
+}
+
+.topic-time {
+   font-size: 0.75rem;
+   color: #94A3B8;
+   margin-top: 2px;
+}
+
+.empty-state {
+   text-align: center;
+   padding: 30px 0;
+   color: #94A3B8;
+}
+
+.empty-state p {
+   font-size: 0.9rem;
+   margin-top: 8px;
+}
+
+/* SIDEBAR */
+.sidebar {
+   display: flex;
+   flex-direction: column;
+   gap: 18px;
+}
+
+/* PROFILE CARD */
+.profile-mini {
+   text-align: center;
+   padding: 8px 0 4px;
+}
+
+.profile-avatar {
+   width: 70px; height: 70px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.6rem;
+   font-weight: 900;
+   color: white;
+   margin: 0 auto 12px;
+   box-shadow: 0 8px 20px rgba(79,70,229,0.3);
+}
+
+.profile-fullname {
+   font-size: 1.1rem;
+   font-weight: 800;
+   color: #1E293B;
+}
+
+.profile-username {
+   color: #64748B;
+   font-size: 0.85rem;
+   margin-top: 3px;
+}
+
+.profile-style-badge {
+   display: inline-block;
+   background: #EEF2FF;
+   color: #4F46E5;
+   border: 1px solid #C7D2FE;
+   border-radius: 20px;
+   padding: 4px 14px;
+   font-size: 0.8rem;
+   font-weight: 700;
+   margin-top: 10px;
+}
+
+.profile-lang {
+   color: #94A3B8;
+   font-size: 0.8rem;
+   margin-top: 6px;
+}
+
+.profile-joined {
+   color: #94A3B8;
+   font-size: 0.75rem;
+   margin-top: 4px;
+}
+
+/* QUICK ACTIONS */
+.action-btn {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 13px 16px;
+   border-radius: 12px;
+   border: 2px solid #E2E8F0;
+   background: #F8FAFF;
+   color: #374151;
+   font-weight: 600;
+   font-size: 0.875rem;
+   text-decoration: none;
+   transition: all 0.25s ease;
+   margin-bottom: 10px;
+   cursor: pointer;
+}
+
+.action-btn:last-child { margin-bottom: 0; }
+
+.action-btn:hover {
+   border-color: #4F46E5;
+   background: #EEF2FF;
+   color: #4F46E5;
+   transform: translateX(4px);
+}
+
+.action-icon {
+   font-size: 1.1rem;
+   flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+   <span class="navbar-brand">LearnMind</span>
+   <div class="nav-links">
+      <a href="/home" class="nav-link-btn nav-link-active">Home</a>
+      <a href="/dashboard" class="nav-link-btn nav-link-normal">Learn</a>
+      <a href="/logout" class="nav-logout">Logout</a>
+   </div>
+</nav>
+
+<div class="main-wrap">
+
+   <!-- Hero Card -->
+   <div class="hero-card">
+      <div class="hero-greeting">Good to see you again!</div>
+      <div class="hero-name">{{ name }}</div>
+      <div class="hero-desc">{{ description }}</div>
+      <div class="hero-tags">
+         <span class="hero-tag">{{ style }} Learner</span>
+         <span class="hero-tag">{{ language }}</span>
+         <span class="hero-tag">{{ topic_count }} Topics Studied</span>
+      </div>
+      <a href="/dashboard" class="hero-btn">
+         Start Learning
+      </a>
+   </div>
+
+   <!-- Stats Row -->
+   <div class="stats-row">
+      <div class="stat-card">
+         <span class="stat-icon">&#128218;</span>
+         <span class="stat-number" data-count="{{ topic_count }}">
+            0
+         </span>
+         <div class="stat-label">Topics Studied</div>
+      </div>
+      <div class="stat-card">
+         <span class="stat-icon">&#129504;</span>
+         <span class="stat-number">{{ style[0] }}</span>
+         <div class="stat-label">Learning Style</div>
+      </div>
+      <div class="stat-card">
+         <span class="stat-icon">&#127760;</span>
+         <span class="stat-number">{{ language[0:2] }}</span>
+         <div class="stat-label">Language</div>
+      </div>
+      <div class="stat-card">
+         <span class="stat-icon">&#9889;</span>
+         <span class="stat-number"
+               data-count="{{ topic_count }}">
+            0
+         </span>
+         <div class="stat-label">AI Explanations</div>
+      </div>
+   </div>
+
+   <!-- Content Grid -->
+   <div class="content-grid">
+
+      <!-- LEFT -->
+      <div>
+
+         <!-- Learning Profile -->
+         <div class="section-card mb-4">
+            <div class="section-title">My Learning Profile</div>
+            <div class="profile-bars">
+               {% for key, value in scores.items() %}
+               <div class="score-row">
+                  <div class="score-meta">
+                     <span class="score-name">
+                        {% if key == style %}
+                        <span class="dominant-dot"></span>
+                        {% endif %}
+                        {{ key }}
+                        {% if key == style %}
+                        (Dominant)
+                        {% endif %}
+                     </span>
+                     <span class="score-val">{{ value }}/5</span>
+                  </div>
+                  <div class="bar-bg">
+                     {% if key == style %}
+                     <div class="bar-fill-dominant"
+                          style="width:{{ (value/5)*100 }}%">
+                     </div>
+                     {% else %}
+                     <div class="bar-fill-normal"
+                          style="width:{{ (value/5)*100 }}%">
+                     </div>
+                     {% endif %}
+                  </div>
+               </div>
+               {% endfor %}
+            </div>
+         </div>
+
+         <!-- Topics Studied -->
+         <div class="section-card">
+            <div class="section-title">
+               Learning Journey
+               ({{ topic_count }} topics)
+            </div>
+
+            {% if topics %}
+               {% for topic in topics %}
+               <div class="topic-item">
+                  <div class="topic-dot"></div>
+                  <div>
+                     <div class="topic-name">{{ topic.topic }}</div>
+                     <div class="topic-time">
+                        {{ topic.asked_at[:16].replace('T',' ') }}
+                     </div>
+                  </div>
+               </div>
+               {% endfor %}
+            {% else %}
+               <div class="empty-state">
+                  <div style="font-size:2.5rem;">&#128218;</div>
+                  <p>No topics studied yet.</p>
+                  <p>Start learning on the dashboard!</p>
+               </div>
+            {% endif %}
+
+         </div>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+
+         <!-- Profile Card -->
+         <div class="section-card">
+            <div class="section-title">My Profile</div>
+            <div class="profile-mini">
+               <div class="profile-avatar">
+                  {{ name[0].upper() }}
+               </div>
+               <div class="profile-fullname">{{ name }}</div>
+               <div class="profile-username">@{{ username }}</div>
+               <div class="profile-style-badge">
+                  {{ style }} Learner
+               </div>
+               <div class="profile-lang">{{ language }}</div>
+               <div class="profile-joined">
+                  Joined {{ joined[:10] }}
+               </div>
+            </div>
+         </div>
+
+         <!-- Quick Actions -->
+         <div class="section-card">
+            <div class="section-title">Quick Actions</div>
+
+            <a href="/dashboard" class="action-btn">
+               <span class="action-icon">&#129504;</span>
+               Start Learning
+            </a>
+
+            <a href="/retake" class="action-btn">
+               <span class="action-icon">&#128260;</span>
+               Retake Style Quiz
+            </a>
+
+            <a href="/logout" class="action-btn">
+               <span class="action-icon">&#128275;</span>
+               Logout
+            </a>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</div>
+
+<script>
+// Count up animation for stats
+function animateCount(el, target) {
+   let current = 0;
+   const duration = 1000;
+   const step = Math.ceil(target / (duration / 50));
+   const interval = setInterval(() => {
+      current += step;
+      if (current >= target) {
+         el.textContent = target;
+         clearInterval(interval);
+      } else {
+         el.textContent = current;
+      }
+   }, 50);
+}
+
+window.onload = function() {
+   document.querySelectorAll("[data-count]").forEach(el => {
+      const target = parseInt(el.getAttribute("data-count"));
+      animateCount(el, target);
+   });
+};
+</script>
+
+</body>
+</html>

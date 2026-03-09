@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMind - Create Account</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+   background: #F0F4FF;
+   min-height: 100vh;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes slideUp {
+   from { opacity:0; transform:translateY(40px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes float {
+   0%,100% { transform:translateY(0px) rotate(0deg); }
+   33%     { transform:translateY(-20px) rotate(3deg); }
+   66%     { transform:translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes shimmer {
+   0%   { background-position: -200% center; }
+   100% { background-position: 200% center; }
+}
+
+@keyframes ripple {
+   to { transform:scale(4); opacity:0; }
+}
+
+.orb {
+   position: fixed;
+   border-radius: 50%;
+   filter: blur(60px);
+   opacity: 0.25;
+   animation: float 8s infinite ease-in-out;
+   z-index: 0;
+   pointer-events: none;
+}
+
+.orb1 {
+   width:350px; height:350px;
+   background: #4F46E5;
+   top:-100px; left:-100px;
+   animation-delay: 0s;
+}
+
+.orb2 {
+   width:250px; height:250px;
+   background: #06B6D4;
+   bottom:-80px; right:-80px;
+   animation-delay: 3s;
+}
+
+.orb3 {
+   width:200px; height:200px;
+   background: #7C3AED;
+   top:50%; left:60%;
+   animation-delay: 5s;
+}
+
+.main-wrap {
+   position: relative;
+   z-index: 1;
+   width: 100%;
+   max-width: 500px;
+   padding: 20px;
+   animation: slideUp 0.7s ease forwards;
+}
+
+.brand-name {
+   font-size: 2.5rem;
+   font-weight: 900;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED);
+   background-size: 200%;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   text-align: center;
+   animation: shimmer 3s infinite linear;
+}
+
+.brand-tagline {
+   text-align: center;
+   color: #64748B;
+   font-size: 0.95rem;
+   margin-bottom: 25px;
+}
+
+.card {
+   background: #FFFFFF;
+   border-radius: 24px;
+   padding: 40px;
+   border: 1px solid #E2E8F0;
+   box-shadow: 0 20px 60px rgba(79,70,229,0.1);
+}
+
+.card-title {
+   color: #1E293B;
+   font-weight: 800;
+   font-size: 1.4rem;
+   text-align: center;
+   margin-bottom: 8px;
+}
+
+.card-subtitle {
+   color: #64748B;
+   font-size: 0.85rem;
+   text-align: center;
+   margin-bottom: 28px;
+}
+
+.form-label {
+   color: #374151;
+   font-size: 0.85rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 0.8px;
+   margin-bottom: 8px;
+}
+
+.form-control {
+   background: #F8FAFF;
+   border: 2px solid #E2E8F0;
+   border-radius: 12px;
+   color: #1E293B;
+   padding: 13px 16px;
+   font-size: 0.95rem;
+   transition: all 0.3s ease;
+}
+
+.form-control:focus {
+   background: #FFFFFF;
+   border-color: #4F46E5;
+   box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+   color: #1E293B;
+}
+
+.form-control::placeholder { color: #94A3B8; }
+
+.username-preview {
+   font-size: 0.8rem;
+   color: #4F46E5;
+   margin-top: 5px;
+   min-height: 18px;
+   font-weight: 600;
+}
+
+.language-group {
+   display: flex;
+   gap: 10px;
+   margin-top: 8px;
+}
+
+.lang-option { flex:1; position:relative; }
+
+.lang-option input[type="radio"] {
+   position:absolute;
+   opacity:0;
+   width:0; height:0;
+}
+
+.lang-label {
+   display: block;
+   text-align: center;
+   padding: 11px;
+   border-radius: 12px;
+   border: 2px solid #E2E8F0;
+   color: #64748B;
+   cursor: pointer;
+   font-weight: 600;
+   font-size: 0.9rem;
+   transition: all 0.25s ease;
+   background: #F8FAFF;
+}
+
+.lang-option input[type="radio"]:checked + .lang-label {
+   border-color: #4F46E5;
+   background: #EEF2FF;
+   color: #4F46E5;
+}
+
+.lang-label:hover {
+   border-color: #4F46E5;
+   color: #4F46E5;
+}
+
+.btn-register {
+   width: 100%;
+   padding: 15px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border: none;
+   border-radius: 12px;
+   color: white;
+   font-size: 1rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   margin-top: 8px;
+   position: relative;
+   overflow: hidden;
+   letter-spacing: 0.5px;
+}
+
+.btn-register:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 12px 30px rgba(79,70,229,0.35);
+}
+
+.btn-register:active { transform:translateY(0); }
+
+.btn-register .ripple-effect {
+   position: absolute;
+   border-radius: 50%;
+   background: rgba(255,255,255,0.4);
+   width: 10px; height: 10px;
+   animation: ripple 0.6s linear;
+   pointer-events: none;
+}
+
+.divider {
+   border-color: #E2E8F0;
+   margin: 22px 0;
+}
+
+.login-link {
+   text-align: center;
+   color: #64748B;
+   font-size: 0.875rem;
+   margin-top: 18px;
+}
+
+.login-link a {
+   color: #4F46E5;
+   font-weight: 700;
+   text-decoration: none;
+   transition: color 0.2s;
+}
+
+.login-link a:hover { color: #7C3AED; }
+
+.error-box {
+   background: #FEF2F2;
+   border: 1px solid #FECACA;
+   border-radius: 10px;
+   padding: 12px 16px;
+   color: #DC2626;
+   font-size: 0.875rem;
+   margin-bottom: 20px;
+   font-weight: 500;
+}
+
+.password-strength {
+   height: 4px;
+   border-radius: 4px;
+   background: #E2E8F0;
+   margin-top: 8px;
+   overflow: hidden;
+}
+
+.strength-fill {
+   height: 100%;
+   border-radius: 4px;
+   transition: all 0.3s ease;
+   width: 0%;
+}
+
+.strength-text {
+   font-size: 0.75rem;
+   margin-top: 4px;
+   font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<div class="main-wrap">
+
+   <div class="brand-name">LearnMind</div>
+   <div class="brand-tagline">AI that knows your mind</div>
+
+   <div class="card">
+      <div class="card-title">Create Your Account</div>
+      <div class="card-subtitle">Start your personalized learning journey</div>
+
+      {% if error %}
+      <div class="error-box">{{ error }}</div>
+      {% endif %}
+
+      <form action="/register" method="POST" id="registerForm">
+
+         <!-- Name -->
+         <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text"
+                   class="form-control"
+                   name="name"
+                   id="nameInput"
+                   placeholder="Enter your full name"
+                   required>
+         </div>
+
+         <!-- Username -->
+         <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text"
+                   class="form-control"
+                   name="username"
+                   id="usernameInput"
+                   placeholder="Choose a username"
+                   required>
+            <div class="username-preview" id="usernamePreview"></div>
+         </div>
+
+         <!-- Password -->
+         <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password"
+                   class="form-control"
+                   name="password"
+                   id="passwordInput"
+                   placeholder="Create a password"
+                   required>
+            <div class="password-strength">
+               <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="strength-text" id="strengthText"></div>
+         </div>
+
+         <hr class="divider">
+
+         <!-- Language -->
+         <div class="mb-4">
+            <label class="form-label">Preferred Language</label>
+            <div class="language-group">
+               <div class="lang-option">
+                  <input type="radio" id="en"
+                         name="language"
+                         value="English" checked>
+                  <label class="lang-label" for="en">English</label>
+               </div>
+               <div class="lang-option">
+                  <input type="radio" id="ta"
+                         name="language"
+                         value="Tamil">
+                  <label class="lang-label" for="ta">Tamil</label>
+               </div>
+               <div class="lang-option">
+                  <input type="radio" id="hi"
+                         name="language"
+                         value="Hindi">
+                  <label class="lang-label" for="hi">Hindi</label>
+               </div>
+            </div>
+         </div>
+
+         <button type="submit"
+                 class="btn-register"
+                 id="registerBtn">
+            Create My Account
+         </button>
+
+      </form>
+   </div>
+
+   <div class="login-link">
+      Already have an account?
+      <a href="/login">Sign in here</a>
+   </div>
+
+</div>
+
+<script>
+// Username auto suggestion from name
+document.getElementById("nameInput").addEventListener("input", function() {
+   const name = this.value.trim().toLowerCase();
+   const suggestion = name.replace(/\s+/g, "_");
+   const preview = document.getElementById("usernamePreview");
+   if (suggestion) {
+      preview.textContent = "Suggestion: @" + suggestion;
+      document.getElementById("usernameInput").placeholder = suggestion;
+   } else {
+      preview.textContent = "";
+   }
+});
+
+// Username preview
+document.getElementById("usernameInput").addEventListener("input", function() {
+   const val = this.value.trim().toLowerCase();
+   const preview = document.getElementById("usernamePreview");
+   if (val) {
+      preview.textContent = "Your username: @" + val;
+   } else {
+      preview.textContent = "";
+   }
+});
+
+// Password strength
+document.getElementById("passwordInput").addEventListener("input", function() {
+   const val = this.value;
+   const fill = document.getElementById("strengthFill");
+   const text = document.getElementById("strengthText");
+
+   if (val.length === 0) {
+      fill.style.width = "0%";
+      text.textContent = "";
+   } else if (val.length < 4) {
+      fill.style.width = "25%";
+      fill.style.background = "#EF4444";
+      text.style.color = "#EF4444";
+      text.textContent = "Weak";
+   } else if (val.length < 7) {
+      fill.style.width = "60%";
+      fill.style.background = "#F59E0B";
+      text.style.color = "#F59E0B";
+      text.textContent = "Medium";
+   } else {
+      fill.style.width = "100%";
+      fill.style.background = "#10B981";
+      text.style.color = "#10B981";
+      text.textContent = "Strong";
+   }
+});
+
+// Ripple effect on button
+document.getElementById("registerBtn").addEventListener("click", function(e) {
+   const ripple = document.createElement("span");
+   ripple.className = "ripple-effect";
+   const rect = this.getBoundingClientRect();
+   ripple.style.left = (e.clientX - rect.left - 5) + "px";
+   ripple.style.top  = (e.clientY - rect.top - 5) + "px";
+   this.appendChild(ripple);
+   setTimeout(() => ripple.remove(), 600);
+});
+</script>
+
+</body>
+</html>

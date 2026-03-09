@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnMind - Learn</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+   background: #F0F4FF;
+   font-family: 'Segoe UI', sans-serif;
+   color: #1E293B;
+   height: 100vh;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+}
+
+@keyframes shimmer {
+   0%   { background-position:-200% center; }
+   100% { background-position:200% center; }
+}
+
+@keyframes slideUp {
+   from { opacity:0; transform:translateY(15px); }
+   to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeIn {
+   from { opacity:0; }
+   to   { opacity:1; }
+}
+
+@keyframes typingBounce {
+   0%,60%,100% { transform:translateY(0); }
+   30%          { transform:translateY(-8px); }
+}
+
+@keyframes messageIn {
+   from { opacity:0; transform:translateY(10px) scale(0.98); }
+   to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+@keyframes ripple {
+   to { transform:scale(4); opacity:0; }
+}
+
+@keyframes pulse {
+   0%,100% { opacity:1; }
+   50%     { opacity:0.5; }
+}
+
+/* NAVBAR */
+.navbar {
+   background: #FFFFFF;
+   border-bottom: 1px solid #E2E8F0;
+   padding: 12px 25px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-shrink: 0;
+   box-shadow: 0 2px 10px rgba(79,70,229,0.08);
+   z-index: 100;
+}
+
+.navbar-brand {
+   font-size: 1.4rem;
+   font-weight: 900;
+   background: linear-gradient(135deg, #4F46E5, #06B6D4, #7C3AED);
+   background-size: 200%;
+   -webkit-background-clip: text;
+   -webkit-text-fill-color: transparent;
+   animation: shimmer 3s infinite linear;
+}
+
+.nav-center {
+   display: flex;
+   gap: 6px;
+}
+
+.nav-tab {
+   padding: 7px 16px;
+   border-radius: 10px;
+   font-size: 0.85rem;
+   font-weight: 600;
+   text-decoration: none;
+   transition: all 0.25s ease;
+}
+
+.nav-tab-active {
+   background: #EEF2FF;
+   color: #4F46E5;
+}
+
+.nav-tab-normal {
+   color: #64748B;
+}
+
+.nav-tab-normal:hover {
+   background: #F1F5F9;
+   color: #1E293B;
+}
+
+.nav-right {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.style-pill {
+   background: #EEF2FF;
+   border: 1px solid #C7D2FE;
+   color: #4F46E5;
+   border-radius: 20px;
+   padding: 5px 13px;
+   font-size: 0.8rem;
+   font-weight: 700;
+}
+
+.nav-logout {
+   background: transparent;
+   border: 1px solid #E2E8F0;
+   color: #94A3B8;
+   border-radius: 8px;
+   padding: 6px 12px;
+   font-size: 0.8rem;
+   font-weight: 600;
+   text-decoration: none;
+   transition: all 0.25s ease;
+}
+
+.nav-logout:hover {
+   border-color: #EF4444;
+   color: #EF4444;
+}
+
+/* MAIN LAYOUT */
+.main-layout {
+   display: grid;
+   grid-template-columns: 1fr 300px;
+   flex: 1;
+   overflow: hidden;
+}
+
+/* LEFT CHAT */
+.chat-section {
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   overflow: hidden;
+   padding: 18px 18px 18px 22px;
+   gap: 14px;
+}
+
+/* WELCOME STRIP */
+.welcome-strip {
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 16px;
+   padding: 16px 22px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   flex-shrink: 0;
+   animation: slideUp 0.4s ease forwards;
+   box-shadow: 0 6px 20px rgba(79,70,229,0.25);
+}
+
+.welcome-text h3 {
+   font-size: 1rem;
+   font-weight: 800;
+   color: white;
+   margin-bottom: 3px;
+}
+
+.welcome-text p {
+   font-size: 0.78rem;
+   color: rgba(255,255,255,0.75);
+}
+
+.online-badge {
+   display: flex;
+   align-items: center;
+   gap: 6px;
+   background: rgba(255,255,255,0.15);
+   border-radius: 20px;
+   padding: 5px 12px;
+   font-size: 0.78rem;
+   color: white;
+   font-weight: 600;
+   flex-shrink: 0;
+}
+
+.online-dot {
+   width: 8px; height: 8px;
+   background: #10B981;
+   border-radius: 50%;
+   animation: pulse 2s infinite;
+}
+
+/* CHAT BOX */
+.chat-box {
+   background: #FFFFFF;
+   border-radius: 18px;
+   border: 1px solid #E2E8F0;
+   flex: 1;
+   overflow: hidden;
+   display: flex;
+   flex-direction: column;
+   box-shadow: 0 4px 15px rgba(79,70,229,0.08);
+   animation: slideUp 0.5s ease forwards;
+}
+
+.chat-messages {
+   flex: 1;
+   overflow-y: auto;
+   padding: 20px;
+   display: flex;
+   flex-direction: column;
+   gap: 16px;
+   scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar { width:4px; }
+.chat-messages::-webkit-scrollbar-track { background:#F8FAFF; }
+.chat-messages::-webkit-scrollbar-thumb {
+   background: #C7D2FE;
+   border-radius: 4px;
+}
+
+/* MESSAGES */
+.message {
+   display: flex;
+   gap: 10px;
+   animation: messageIn 0.35s ease forwards;
+}
+
+.message.user { flex-direction:row-reverse; }
+
+.msg-avatar {
+   width: 34px; height: 34px;
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 0.75rem;
+   font-weight: 800;
+   flex-shrink: 0;
+}
+
+.ai-avatar-msg {
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   color: white;
+}
+
+.user-avatar-msg {
+   background: #EEF2FF;
+   color: #4F46E5;
+}
+
+.msg-bubble {
+   max-width: 75%;
+   padding: 13px 16px;
+   border-radius: 16px;
+   font-size: 0.875rem;
+   line-height: 1.7;
+}
+
+.ai-bubble {
+   background: #F8FAFF;
+   border: 1px solid #E2E8F0;
+   color: #1E293B;
+   border-top-left-radius: 4px;
+}
+
+.user-bubble {
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   color: white;
+   border-top-right-radius: 4px;
+}
+
+/* FORMATTED RESPONSE STYLES */
+.code-block {
+   background: #1E293B;
+   border-radius: 10px;
+   margin: 10px 0;
+   overflow: hidden;
+   font-size: 0.82rem;
+}
+
+.code-header {
+   background: #0F172A;
+   padding: 6px 14px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   color: #64748B;
+   font-size: 0.72rem;
+   font-weight: 600;
+   font-family: monospace;
+}
+
+.code-header .copy-btn {
+   cursor: pointer;
+   color: #A5B4FC;
+   transition: color 0.2s;
+   font-size: 0.72rem;
+}
+
+.code-header .copy-btn:hover { color:#FFFFFF; }
+
+.code-content {
+   padding: 14px;
+   color: #A5F3FC;
+   margin: 0;
+   overflow-x: auto;
+   font-family: 'Courier New', monospace;
+   line-height: 1.6;
+   white-space: pre;
+   font-size: 0.82rem;
+}
+
+.ascii-table {
+   background: #F1F5F9;
+   border: 1px solid #CBD5E1;
+   border-radius: 8px;
+   padding: 12px 14px;
+   font-family: 'Courier New', monospace;
+   font-size: 0.8rem;
+   color: #374151;
+   overflow-x: auto;
+   margin: 8px 0;
+   white-space: pre;
+   line-height: 1.5;
+}
+
+.inline-code {
+   background: #EEF2FF;
+   color: #4F46E5;
+   border-radius: 5px;
+   padding: 1px 7px;
+   font-family: 'Courier New', monospace;
+   font-size: 0.82rem;
+   font-weight: 600;
+}
+
+.resp-h2 {
+   font-size: 0.95rem;
+   font-weight: 800;
+   color: #1E293B;
+   margin: 14px 0 6px;
+   padding-bottom: 4px;
+   border-bottom: 2px solid #EEF2FF;
+}
+
+.resp-h3 {
+   font-size: 0.875rem;
+   font-weight: 700;
+   color: #4F46E5;
+   margin: 10px 0 4px;
+}
+
+.resp-bullet {
+   padding: 2px 0 2px 4px;
+   color: #374151;
+   font-size: 0.875rem;
+   line-height: 1.65;
+   display: flex;
+   gap: 6px;
+}
+
+.resp-bullet-dot {
+   color: #4F46E5;
+   font-weight: 700;
+   flex-shrink: 0;
+}
+
+.resp-numbered {
+   padding: 2px 0 2px 4px;
+   color: #374151;
+   font-size: 0.875rem;
+   line-height: 1.65;
+   display: flex;
+   gap: 8px;
+}
+
+.resp-num-badge {
+   background: #EEF2FF;
+   color: #4F46E5;
+   border-radius: 50%;
+   width: 20px; height: 20px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 0.7rem;
+   font-weight: 800;
+   flex-shrink: 0;
+   margin-top: 2px;
+}
+
+.resp-gap { height: 6px; }
+
+.arrow-span {
+   color: #4F46E5;
+   font-weight: 800;
+}
+
+.encourage-line {
+   background: #F0FDF4;
+   border-left: 3px solid #10B981;
+   border-radius: 0 8px 8px 0;
+   padding: 8px 12px;
+   color: #065F46;
+   font-size: 0.82rem;
+   font-weight: 600;
+   margin-top: 10px;
+   font-style: italic;
+}
+
+/* TYPING */
+.typing-wrap {
+   display: flex;
+   gap: 10px;
+   animation: fadeIn 0.3s ease forwards;
+}
+
+.typing-bubble {
+   background: #F8FAFF;
+   border: 1px solid #E2E8F0;
+   border-radius: 16px;
+   border-top-left-radius: 4px;
+   padding: 14px 18px;
+   display: flex;
+   gap: 5px;
+   align-items: center;
+}
+
+.typing-dot {
+   width: 7px; height: 7px;
+   background: #A5B4FC;
+   border-radius: 50%;
+   animation: typingBounce 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+
+/* INPUT AREA */
+.input-area {
+   padding: 12px 14px;
+   border-top: 1px solid #F1F5F9;
+   display: flex;
+   gap: 10px;
+   align-items: flex-end;
+   background: #FFFFFF;
+}
+
+.chat-input {
+   flex: 1;
+   background: #F8FAFF;
+   border: 2px solid #E2E8F0;
+   border-radius: 12px;
+   color: #1E293B;
+   padding: 11px 15px;
+   font-size: 0.9rem;
+   outline: none;
+   transition: all 0.3s ease;
+   resize: none;
+   font-family: 'Segoe UI', sans-serif;
+   max-height: 120px;
+}
+
+.chat-input:focus {
+   border-color: #4F46E5;
+   background: #FFFFFF;
+   box-shadow: 0 0 0 4px rgba(79,70,229,0.08);
+}
+
+.chat-input::placeholder { color:#94A3B8; }
+
+.btn-send {
+   width: 42px; height: 42px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border: none;
+   border-radius: 12px;
+   color: white;
+   font-size: 1rem;
+   cursor: pointer;
+   transition: all 0.3s ease;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-shrink: 0;
+   position: relative;
+   overflow: hidden;
+}
+
+.btn-send:hover {
+   transform: translateY(-2px);
+   box-shadow: 0 6px 18px rgba(79,70,229,0.4);
+}
+
+.btn-send .ripple-effect {
+   position: absolute;
+   border-radius: 50%;
+   background: rgba(255,255,255,0.4);
+   width: 10px; height: 10px;
+   animation: ripple 0.6s linear;
+   pointer-events: none;
+}
+
+/* RIGHT SIDEBAR */
+.sidebar {
+   background: #FFFFFF;
+   border-left: 1px solid #E2E8F0;
+   display: flex;
+   flex-direction: column;
+   overflow-y: auto;
+   padding: 18px;
+   gap: 18px;
+}
+
+.sidebar::-webkit-scrollbar { width:3px; }
+.sidebar::-webkit-scrollbar-thumb {
+   background: #E2E8F0;
+   border-radius: 3px;
+}
+
+.sidebar-title {
+   font-size: 0.75rem;
+   font-weight: 800;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   color: #94A3B8;
+   margin-bottom: 10px;
+}
+
+/* PROFILE MINI */
+.profile-mini { text-align: center; }
+
+.profile-avatar {
+   width: 52px; height: 52px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   font-size: 1.2rem;
+   font-weight: 900;
+   color: white;
+   margin: 0 auto 10px;
+   box-shadow: 0 6px 18px rgba(79,70,229,0.3);
+}
+
+.profile-name {
+   font-size: 0.95rem;
+   font-weight: 800;
+   color: #1E293B;
+}
+
+.profile-style {
+   display: inline-block;
+   background: #EEF2FF;
+   color: #4F46E5;
+   border-radius: 20px;
+   padding: 3px 12px;
+   font-size: 0.72rem;
+   font-weight: 700;
+   margin-top: 5px;
+}
+
+.profile-lang {
+   color: #94A3B8;
+   font-size: 0.75rem;
+   margin-top: 4px;
+}
+
+/* QUICK TOPICS */
+.quick-grid {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 7px;
+}
+
+.quick-btn {
+   background: #F8FAFF;
+   border: 1px solid #E2E8F0;
+   border-radius: 8px;
+   padding: 8px 6px;
+   font-size: 0.75rem;
+   color: #64748B;
+   font-weight: 600;
+   cursor: pointer;
+   transition: all 0.2s ease;
+   text-align: center;
+}
+
+.quick-btn:hover {
+   border-color: #4F46E5;
+   color: #4F46E5;
+   background: #EEF2FF;
+   transform: translateY(-1px);
+}
+
+/* JOURNEY */
+.journey-item {
+   display: flex;
+   gap: 8px;
+   padding: 7px 0;
+   border-bottom: 1px solid #F8FAFF;
+}
+
+.journey-item:last-child { border-bottom:none; }
+
+.journey-dot {
+   width: 8px; height: 8px;
+   background: linear-gradient(135deg, #4F46E5, #7C3AED);
+   border-radius: 50%;
+   margin-top: 5px;
+   flex-shrink: 0;
+}
+
+.journey-topic {
+   font-size: 0.8rem;
+   font-weight: 600;
+   color: #374151;
+   word-break: break-word;
+}
+
+.journey-time {
+   font-size: 0.7rem;
+   color: #94A3B8;
+   margin-top: 1px;
+}
+
+.empty-journey {
+   text-align: center;
+   color: #94A3B8;
+   font-size: 0.8rem;
+   padding: 8px 0;
+}
+
+.divider {
+   height: 1px;
+   background: #F1F5F9;
+   flex-shrink: 0;
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+   <span class="navbar-brand">LearnMind</span>
+   <div class="nav-center">
+      <a href="/home" class="nav-tab nav-tab-normal">Home</a>
+      <a href="/dashboard" class="nav-tab nav-tab-active">Learn</a>
+   </div>
+   <div class="nav-right">
+      <span class="style-pill">{{ style }} Learner</span>
+      <a href="/logout" class="nav-logout">Logout</a>
+   </div>
+</nav>
+
+<!-- Main Layout -->
+<div class="main-layout">
+
+   <!-- LEFT CHAT -->
+   <div class="chat-section">
+
+      <!-- Welcome Strip -->
+      <div class="welcome-strip">
+         <div class="welcome-text">
+            <h3>Hi {{ name }}! Ready to learn?</h3>
+            <p>{{ description }}</p>
+         </div>
+         <div class="online-badge">
+            <div class="online-dot"></div>
+            AI Online
+         </div>
+      </div>
+
+      <!-- Chat Box -->
+      <div class="chat-box">
+         <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+               <div class="msg-avatar ai-avatar-msg">AI</div>
+               <div class="msg-bubble ai-bubble">
+                  Hi <strong>{{ name }}</strong>!
+                  I know you are a
+                  <strong>{{ style }} learner</strong>
+                  who prefers <strong>{{ language }}</strong>.
+                  <br><br>
+                  Ask me anything —
+                  DSA, Math, Science, Coding, History —
+                  I will explain it exactly
+                  the way your mind works!
+               </div>
+            </div>
+         </div>
+
+         <div class="input-area">
+            <textarea
+               class="chat-input"
+               id="chatInput"
+               placeholder="Ask anything... Arrays, Recursion, Gravity, History..."
+               rows="1"
+               onkeydown="handleKey(event)"
+               oninput="autoResize(this)">
+            </textarea>
+            <button class="btn-send"
+                    id="sendBtn"
+                    onclick="sendMessage()">
+               &#10148;
+            </button>
+         </div>
+      </div>
+
+   </div>
+
+   <!-- RIGHT SIDEBAR -->
+   <div class="sidebar">
+
+      <!-- Profile -->
+      <div>
+         <div class="sidebar-title">My Profile</div>
+         <div class="profile-mini">
+            <div class="profile-avatar">
+               {{ name[0].upper() }}
+            </div>
+            <div class="profile-name">{{ name }}</div>
+            <div class="profile-style">{{ style }} Learner</div>
+            <div class="profile-lang">{{ language }}</div>
+         </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Quick Topics -->
+      <div>
+         <div class="sidebar-title">Suggested Topics</div>
+         <div class="quick-grid" id="quickGrid">
+            <!-- Filled by JavaScript randomly -->
+         </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Recent Topics -->
+      <div>
+         <div class="sidebar-title">Recent Topics</div>
+         <div id="journeyList">
+            {% if recent_topics %}
+               {% for topic in recent_topics %}
+               <div class="journey-item">
+                  <div class="journey-dot"></div>
+                  <div>
+                     <div class="journey-topic">{{ topic }}</div>
+                     <div class="journey-time">Earlier</div>
+                  </div>
+               </div>
+               {% endfor %}
+            {% else %}
+               <div class="empty-journey">
+                  No topics yet.<br>
+                  Ask your first question!
+               </div>
+            {% endif %}
+         </div>
+      </div>
+
+   </div>
+
+</div>
+
+<script>
+// ─────────────────────────────────────
+// ALL TOPICS POOL
+// ─────────────────────────────────────
+const allTopics = [
+   // DSA
+   { label: "Arrays",        query: "What is an Array in DSA?" },
+   { label: "Linked List",   query: "Explain linked list with example" },
+   { label: "Stack",         query: "What is a Stack in DSA?" },
+   { label: "Queue",         query: "What is a Queue in DSA?" },
+   { label: "Binary Tree",   query: "Explain binary tree in DSA" },
+   { label: "Recursion",     query: "Explain recursion with example" },
+   { label: "Sorting",       query: "Explain bubble sort algorithm" },
+   { label: "Binary Search", query: "Explain binary search algorithm" },
+   { label: "Hash Map",      query: "What is a HashMap in DSA?" },
+   { label: "Graph",         query: "What is a Graph in DSA?" },
+   // Math
+   { label: "Trigonometry",  query: "Explain trigonometry basics" },
+   { label: "Calculus",      query: "What is differentiation in calculus?" },
+   { label: "Probability",   query: "Explain probability with examples" },
+   { label: "Matrices",      query: "What are matrices in math?" },
+   // Science
+   { label: "Photosynthesis",query: "What is photosynthesis?" },
+   { label: "Gravity",       query: "How does gravity work?" },
+   { label: "DNA",           query: "What is DNA and how does it work?" },
+   { label: "Electricity",   query: "How does electricity work?" },
+   { label: "Atoms",         query: "What are atoms and molecules?" },
+   // CS
+   { label: "ML Basics",     query: "Explain machine learning basics" },
+   { label: "OOP",           query: "What is object oriented programming?" },
+   { label: "Pointers",      query: "What are pointers in programming?" },
+   { label: "OS Basics",     query: "What is an operating system?" },
+   { label: "Networking",    query: "How does the internet work?" },
+   // Physics
+   { label: "Newton Laws",   query: "Explain Newton laws of motion" },
+   { label: "Thermodynamics",query: "What is thermodynamics?" },
+   { label: "Waves",         query: "What are sound waves?" },
+   // History / General
+   { label: "World War II",  query: "Explain the causes of World War II" },
+   { label: "Black Holes",   query: "What is a black hole?" },
+   { label: "Evolution",     query: "Explain Darwin theory of evolution" }
+];
+
+// ─────────────────────────────────────
+// LOAD 8 RANDOM TOPICS ON PAGE LOAD
+// ─────────────────────────────────────
+function loadRandomTopics() {
+   const grid = document.getElementById("quickGrid");
+   const shuffled = allTopics
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 8);
+
+   grid.innerHTML = "";
+   shuffled.forEach(topic => {
+      const btn = document.createElement("div");
+      btn.className = "quick-btn";
+      btn.textContent = topic.label;
+      btn.onclick = () => quickAsk(topic.query);
+      grid.appendChild(btn);
+   });
+}
+
+// ─────────────────────────────────────
+// CORE FUNCTIONS
+// ─────────────────────────────────────
+function handleKey(e) {
+   if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+   }
+}
+
+function autoResize(el) {
+   el.style.height = "auto";
+   el.style.height = Math.min(el.scrollHeight, 120) + "px";
+}
+
+function quickAsk(topic) {
+   document.getElementById("chatInput").value = topic;
+   sendMessage();
+}
+
+function sendMessage() {
+   const input = document.getElementById("chatInput");
+   const topic = input.value.trim();
+   if (!topic) return;
+
+   addMessage(topic, "user");
+   input.value = "";
+   input.style.height = "auto";
+
+   showTyping();
+   addToJourney(topic);
+
+   fetch("/explain", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic: topic })
+   })
+   .then(res => res.json())
+   .then(data => {
+      removeTyping();
+      addMessage(data.explanation, "ai");
+      // Refresh suggestions after each answer
+      loadRandomTopics();
+   })
+   .catch(() => {
+      removeTyping();
+      addMessage(
+         "Something went wrong. Please try again.",
+         "ai"
+      );
+   });
+}
+
+// ─────────────────────────────────────
+// ADD MESSAGE — SCROLL FIX
+// ─────────────────────────────────────
+function addMessage(text, sender) {
+   const container = document.getElementById("chatMessages");
+   const div = document.createElement("div");
+   div.className = `message ${sender}`;
+
+   const avatar = document.createElement("div");
+   avatar.className = `msg-avatar ${
+      sender === "ai" ? "ai-avatar-msg" : "user-avatar-msg"
+   }`;
+   avatar.textContent = sender === "ai" ? "AI" : "You";
+
+   const bubble = document.createElement("div");
+   bubble.className = `msg-bubble ${
+      sender === "ai" ? "ai-bubble" : "user-bubble"
+   }`;
+
+   if (sender === "ai") {
+      bubble.innerHTML = formatResponse(text);
+   } else {
+      bubble.textContent = text;
+   }
+
+   div.appendChild(avatar);
+   div.appendChild(bubble);
+   container.appendChild(div);
+
+   // SCROLL FIX:
+   // User message → scroll to bottom (see typing indicator)
+   // AI message   → scroll to TOP of that message
+   if (sender === "user") {
+      container.scrollTop = container.scrollHeight;
+   } else {
+      setTimeout(() => {
+         div.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+         });
+      }, 100);
+   }
+}
+
+// ─────────────────────────────────────
+// FORMAT AI RESPONSE
+// ─────────────────────────────────────
+function formatResponse(text) {
+
+   // Step 1: Extract and protect code blocks
+   const codeBlocks = [];
+   text = text.replace(/```(\w+)?\n?([\s\S]*?)```/g,
+      function(match, lang, code) {
+         const index = codeBlocks.length;
+         codeBlocks.push({ lang: lang || "code", code: code.trim() });
+         return `%%CODEBLOCK${index}%%`;
+      }
+   );
+
+   // Step 2: Inline code
+   text = text.replace(/`([^`]+)`/g,
+      '<code class="inline-code">$1</code>'
+   );
+
+   // Step 3: Bold
+   text = text.replace(/\*\*(.+?)\*\*/g,
+      '<strong>$1</strong>'
+   );
+
+   // Step 4: Headers
+   text = text.replace(/^### (.+)$/gm,
+      '<div class="resp-h3">$1</div>'
+   );
+   text = text.replace(/^## (.+)$/gm,
+      '<div class="resp-h2">$1</div>'
+   );
+
+   // Step 5: Numbered list
+   text = text.replace(/^(\d+)\.\s(.+)$/gm,
+      function(match, num, content) {
+         return `<div class="resp-numbered">
+                    <span class="resp-num-badge">${num}</span>
+                    <span>${content}</span>
+                 </div>`;
+      }
+   );
+
+   // Step 6: Bullet points
+   text = text.replace(/^[-•*]\s(.+)$/gm,
+      '<div class="resp-bullet"><span class="resp-bullet-dot">•</span><span>$1</span></div>'
+   );
+
+   // Step 7: Arrows
+   text = text.replace(/→/g,
+      '<span class="arrow-span">→</span>'
+   );
+
+   // Step 8: ASCII pipe tables
+   text = text.replace(/((?:\|.+\|\n?)+)/g, function(match) {
+      return `<pre class="ascii-table">${escapeHtml(match)}</pre>`;
+   });
+
+   // Step 9: Encouraging last line
+   const lines = text.split("\n");
+   const lastLine = lines[lines.length - 1].trim();
+   if (
+      lastLine.length > 0 &&
+      !lastLine.startsWith("<") &&
+      lines.length > 3
+   ) {
+      lines[lines.length - 1] =
+         `<div class="encourage-line">${lastLine}</div>`;
+      text = lines.join("\n");
+   }
+
+   // Step 10: Line breaks
+   text = text.replace(/\n\n/g,
+      '<div class="resp-gap"></div>'
+   );
+   text = text.replace(/\n/g, "<br>");
+
+   // Step 11: Restore code blocks
+   text = text.replace(/%%CODEBLOCK(\d+)%%/g,
+      function(match, index) {
+         const block = codeBlocks[parseInt(index)];
+         return `<div class="code-block">
+                    <div class="code-header">
+                       <span>${block.lang}</span>
+                       <span class="copy-btn"
+                             onclick="copyCode(this)">
+                          Copy
+                       </span>
+                    </div>
+                    <pre class="code-content">${escapeHtml(block.code)}</pre>
+                 </div>`;
+      }
+   );
+
+   return text;
+}
+
+function escapeHtml(text) {
+   return text
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+}
+
+function copyCode(el) {
+   const code = el.closest(".code-block")
+                  .querySelector(".code-content")
+                  .textContent;
+   navigator.clipboard.writeText(code).then(() => {
+      el.textContent = "Copied!";
+      setTimeout(() => el.textContent = "Copy", 2000);
+   });
+}
+
+// ─────────────────────────────────────
+// TYPING INDICATOR
+// ─────────────────────────────────────
+function showTyping() {
+   const container = document.getElementById("chatMessages");
+   const div = document.createElement("div");
+   div.className = "typing-wrap";
+   div.id = "typingIndicator";
+   div.innerHTML = `
+      <div class="msg-avatar ai-avatar-msg">AI</div>
+      <div class="typing-bubble">
+         <div class="typing-dot"></div>
+         <div class="typing-dot"></div>
+         <div class="typing-dot"></div>
+      </div>
+   `;
+   container.appendChild(div);
+   container.scrollTop = container.scrollHeight;
+}
+
+function removeTyping() {
+   const el = document.getElementById("typingIndicator");
+   if (el) el.remove();
+}
+
+// ─────────────────────────────────────
+// JOURNEY UPDATE
+// ─────────────────────────────────────
+function addToJourney(topic) {
+   const list = document.getElementById("journeyList");
+   const empty = list.querySelector(".empty-journey");
+   if (empty) empty.remove();
+
+   const item = document.createElement("div");
+   item.className = "journey-item";
+   item.innerHTML = `
+      <div class="journey-dot"></div>
+      <div>
+         <div class="journey-topic">${topic}</div>
+         <div class="journey-time">Just now</div>
+      </div>
+   `;
+   list.insertBefore(item, list.firstChild);
+}
+
+// ─────────────────────────────────────
+// RIPPLE ON SEND
+// ─────────────────────────────────────
+document.getElementById("sendBtn")
+        .addEventListener("click", function(e) {
+   const ripple = document.createElement("span");
+   ripple.className = "ripple-effect";
+   const rect = this.getBoundingClientRect();
+   ripple.style.left = (e.clientX - rect.left - 5) + "px";
+   ripple.style.top  = (e.clientY - rect.top  - 5) + "px";
+   this.appendChild(ripple);
+   setTimeout(() => ripple.remove(), 600);
+});
+
+// ─────────────────────────────────────
+// ON PAGE LOAD
+// ─────────────────────────────────────
+window.onload = function() {
+   loadRandomTopics();
+};
+</script>
+
+</body>
+</html>
